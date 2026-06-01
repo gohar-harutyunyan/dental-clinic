@@ -4,602 +4,616 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BrightSmile Dental Clinic</title>
-  <style>
-    :root {
-      --primary: #0ea5a4;
-      --primary-dark: #087f80;
-      --secondary: #e6fffb;
-      --dark: #12343b;
-      --text: #475569;
-      --light: #f8fafc;
-      --white: #ffffff;
-      --border: #e2e8f0;
-      --shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
-      --radius: 18px;
-    }
 
+  <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      font-family: Arial, sans-serif;
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      background: var(--white);
+      color: #1f2937;
+      background: #f9fafb;
       line-height: 1.6;
     }
 
     a {
-      color: inherit;
       text-decoration: none;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
+      color: inherit;
     }
 
     .container {
-      width: min(1120px, 92%);
+      width: 90%;
+      max-width: 1200px;
       margin: auto;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 22px;
-      background: var(--primary);
-      color: var(--white);
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.25s ease;
-      box-shadow: 0 10px 20px rgba(14, 165, 164, 0.22);
-    }
-
-    .btn:hover {
-      background: var(--primary-dark);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      background: var(--white);
-      color: var(--primary-dark);
-      border: 1px solid var(--primary);
-      box-shadow: none;
-    }
-
-    .btn-outline:hover {
-      color: var(--white);
-    }
-
-    .section {
-      padding: 90px 0;
-    }
-
-    .section-heading {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 46px;
-    }
-
-    .section-heading span {
-      display: inline-block;
-      color: var(--primary);
-      font-weight: 800;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-size: 13px;
-    }
-
-    .section-heading h2 {
-      color: var(--dark);
-      font-size: clamp(30px, 4vw, 44px);
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-
-    /* Header */
     header {
+      background: #ffffff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
     }
 
     .navbar {
-      height: 76px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      align-items: center;
+      padding: 18px 0;
     }
 
     .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--dark);
-      white-space: nowrap;
-    }
-
-    .logo-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), #67e8f9);
-      color: var(--white);
-      display: grid;
-      place-items: center;
-      font-size: 22px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #0891b2;
     }
 
     .nav-links {
       display: flex;
+      gap: 25px;
       align-items: center;
-      gap: 26px;
-      font-weight: 700;
-      color: var(--dark);
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: #374151;
     }
 
     .nav-links a:hover {
-      color: var(--primary);
+      color: #0891b2;
     }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .language-switcher {
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 12px;
-      background: var(--white);
-      color: var(--dark);
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .mobile-toggle {
-      display: none;
+    .lang-btn {
       border: none;
-      background: var(--secondary);
-      color: var(--dark);
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      font-size: 24px;
+      background: #0891b2;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 28px;
       cursor: pointer;
     }
 
-    /* Hero */
     .hero {
-      background:
-        radial-gradient(circle at top right, rgba(14, 165, 164, 0.18), transparent 36%),
-        linear-gradient(135deg, #f0fdfa 0%, #ffffff 55%, #ecfeff 100%);
-      padding: 88px 0 70px;
-      overflow: hidden;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 56px;
-      align-items: center;
-    }
-
-    .hero-content h1 {
-      color: var(--dark);
-      font-size: clamp(42px, 6vw, 68px);
-      line-height: 1.05;
-      letter-spacing: -1.5px;
-      margin-bottom: 20px;
-    }
-
-    .hero-content p {
-      font-size: 18px;
-      max-width: 620px;
-      margin-bottom: 28px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 34px;
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      max-width: 560px;
-    }
-
-    .stat-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-card strong {
-      display: block;
-      color: var(--dark);
-      font-size: 24px;
-    }
-
-    .hero-visual {
-      position: relative;
-    }
-
-    .image-card {
-      background: var(--white);
-      border-radius: 32px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      position: relative;
-    }
-
-    .hero-image {
-      min-height: 430px;
-      border-radius: 26px;
-      background:
-        linear-gradient(rgba(8, 127, 128, 0.05), rgba(8, 127, 128, 0.10)),
-        url('https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1000&q=80') center/cover;
-    }
-
-    .floating-card {
-      position: absolute;
-      left: -20px;
-      bottom: 32px;
-      background: var(--white);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      max-width: 240px;
-      border: 1px solid var(--border);
-    }
-
-    .floating-card strong {
-      display: block;
-      color: var(--dark);
-      margin-bottom: 4px;
-    }
-
-    /* Services */
-    .services {
-      background: var(--light);
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 30px;
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      transition: 0.25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow);
-    }
-
-    .card-icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      background: var(--secondary);
-      color: var(--primary-dark);
-      display: grid;
-      place-items: center;
-      font-size: 28px;
-      margin-bottom: 20px;
-    }
-
-    .card h3 {
-      color: var(--dark);
-      font-size: 22px;
-      margin-bottom: 10px;
-    }
-
-    /* About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 54px;
-      align-items: center;
-    }
-
-    .about-image {
-      min-height: 480px;
-      border-radius: 30px;
-      background: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80') center/cover;
-      box-shadow: var(--shadow);
-    }
-
-    .about-content h2 {
-      color: var(--dark);
-      font-size: clamp(30px, 4vw, 44px);
-      line-height: 1.15;
-      margin-bottom: 18px;
-    }
-
-    .check-list {
-      display: grid;
-      gap: 14px;
-      margin: 26px 0;
-    }
-
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      color: var(--dark);
-      font-weight: 700;
-    }
-
-    .check-item span {
-      width: 24px;
-      height: 24px;
-      flex: 0 0 24px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--primary);
-      color: var(--white);
-      font-size: 14px;
-    }
-
-    /* Doctors */
-    .doctor-card {
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .doctor-photo {
-      height: 280px;
+      background: linear-gradient(rgba(8,145,178,0.85), rgba(8,145,178,0.85)),
+        url("https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1600&q=80");
       background-size: cover;
       background-position: center;
-    }
-
-    .doctor-body {
-      padding: 24px;
-    }
-
-    .doctor-body small {
-      color: var(--primary);
-      font-weight: 800;
-    }
-
-    /* Testimonials */
-    .testimonials {
-      background: linear-gradient(135deg, #ecfeff, #ffffff);
-    }
-
-    .quote {
-      font-size: 38px;
-      color: var(--primary);
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-
-    .testimonial-author {
-      margin-top: 18px;
-      color: var(--dark);
-      font-weight: 900;
-    }
-
-    /* Appointment */
-    .appointment {
-      background: var(--dark);
-      color: rgba(255, 255, 255, 0.82);
-    }
-
-    .appointment-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 42px;
-      align-items: center;
-    }
-
-    .appointment h2 {
-      color: var(--white);
-      font-size: clamp(30px, 4vw, 44px);
-      line-height: 1.15;
-      margin-bottom: 16px;
-    }
-
-    .contact-box {
-      display: grid;
-      gap: 14px;
-      margin-top: 26px;
-    }
-
-    .contact-row {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-
-    form {
-      background: var(--white);
-      color: var(--text);
-      padding: 30px;
-      border-radius: 24px;
-      box-shadow: var(--shadow);
-      display: grid;
-      gap: 16px;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 15px;
-      font: inherit;
-      outline: none;
-      color: var(--dark);
-      background: var(--white);
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(14, 165, 164, 0.12);
-    }
-
-    textarea {
-      min-height: 120px;
-      resize: vertical;
-    }
-
-    /* Footer */
-    footer {
-      background: #071f24;
-      color: rgba(255, 255, 255, 0.72);
-      padding: 42px 0;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr 0.8fr;
-      gap: 28px;
-    }
-
-    footer h3,
-    footer h4 {
-      color: var(--white);
-      margin-bottom: 14px;
-    }
-
-    footer a {
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    footer a:hover {
-      color: var(--white);
-    }
-
-    .copyright {
-      margin-top: 28px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: white;
+      padding: 110px 0;
       text-align: center;
     }
 
-    /* Responsive */
-    @media (max-width: 920px) {
-      .mobile-toggle {
-        display: grid;
-        place-items: center;
-      }
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
 
-      .nav-links {
-        position: fixed;
-        top: 76px;
-        left: 0;
-        right: 0;
-        background: var(--white);
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 22px 4%;
-        gap: 18px;
-        transform: translateY(-130%);
-        opacity: 0;
-        pointer-events: none;
-        transition: 0.25s ease;
-      }
+    .hero p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: auto;
+      margin-bottom: 30px;
+    }
 
-      .nav-links.active {
-        transform: translateY(0);
-        opacity: 1;
-        pointer-events: auto;
-      }
+    .btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #0891b2;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
 
-      .nav-actions .btn {
-        display: none;
-      }
+    .btn:hover {
+      background: #e0f7fb;
+    }
 
-      .hero-grid,
-      .about-grid,
-      .appointment-grid {
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      color: #0891b2;
+      margin-bottom: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .card h3 {
+      color: #0891b2;
+      margin-bottom: 12px;
+    }
+
+    .about {
+      background: white;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .about-content img {
+      width: 100%;
+      border-radius: 16px;
+    }
+
+    .doctor-img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+
+    .contact {
+      background: #ecfeff;
+    }
+
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    form input,
+    form textarea,
+    form select {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 15px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    form button {
+      width: 100%;
+      border: none;
+      background: #0891b2;
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 17px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    form button:hover {
+      background: #0e7490;
+    }
+
+    footer {
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    .footer-info {
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .grid,
+      .about-content {
         grid-template-columns: 1fr;
       }
 
-      .hero {
-        padding-top: 56px;
-      }
-
-      .floating-card {
-        left: 18px;
-      }
-
-      .cards-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
+      .hero h1 {
+        font-size: 36px;
       }
     }
 
-    @media (max-width: 640px) {
-      .navbar {
-        height: 68px;
-      }
-
-      .logo {
-        font-size: 18px;
-      }
-
-      .logo-icon {
-        width: 38px;
-        height: 38px;
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
       }
 
       .nav-links {
-        top: 68px;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: white;
+        width: 100%;
+        flex-direction: column;
+        padding: 25px 0;
+        display: none;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
       }
 
-      .section {
-        padding: 64px 0;
+      .nav-links.active {
+        display: flex;
       }
 
-      .hero-stats,
-      .c
+      .hero {
+        padding: 80px 0;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .section-title h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo" data-key="logo">BrightSmile</div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-key="navHome">Home</a>
+        <a href="#about" data-key="navAbout">About</a>
+        <a href="#services" data-key="navServices">Services</a>
+        <a href="#doctors" data-key="navDoctors">Doctors</a>
+        <a href="#contact" data-key="navContact">Contact</a>
+        <button class="lang-btn" onclick="toggleLanguage()" id="langButton">FR</button>
+      </nav>
+
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <h1 data-key="heroTitle">Your Smile, Our Priority</h1>
+      <p data-key="heroText">
+        Professional dental care for the whole family. Modern technology, gentle treatment, and trusted dentists.
+      </p>
+      <a href="#contact" class="btn" data-key="heroButton">Book Appointment</a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-content">
+      <div>
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80" alt="Dental clinic">
+      </div>
+      <div>
+        <h2 data-key="aboutTitle">About Our Clinic</h2>
+        <p data-key="aboutText">
+          BrightSmile Dental Clinic provides high-quality dental care in a comfortable and friendly environment.
+          Our team uses advanced equipment to deliver safe, effective, and painless treatments.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-key="servicesTitle">Our Services</h2>
+        <p data-key="servicesSubtitle">Complete dental care for every smile</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3 data-key="service1Title">Teeth Cleaning</h3>
+          <p data-key="service1Text">Professional cleaning to keep your teeth healthy and bright.</p>
+        </div>
+
+        <div class="card">
+          <h3 data-key="service2Title">Dental Implants</h3>
+          <p data-key="service2Text">Modern implant solutions for missing teeth.</p>
+        </div>
+
+        <div class="card">
+          <h3 data-key="service3Title">Teeth Whitening</h3>
+          <p data-key="service3Text">Safe whitening treatments for a brighter smile.</p>
+        </div>
+
+        <div class="card">
+          <h3 data-key="service4Title">Orthodontics</h3>
+          <p data-key="service4Text">Braces and aligners for perfectly aligned teeth.</p>
+        </div>
+
+        <div class="card">
+          <h3 data-key="service5Title">Root Canal</h3>
+          <p data-key="service5Text">Pain-relief treatment to save infected teeth.</p>
+        </div>
+
+        <div class="card">
+          <h3 data-key="service6Title">Emergency Care</h3>
+          <p data-key="service6Text">Fast help for urgent dental problems.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="doctors" class="about">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-key="doctorsTitle">Meet Our Dentists</h2>
+        <p data-key="doctorsSubtitle">Experienced and caring professionals</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <img class="doctor-img" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80" alt="Dentist">
+          <h3>Dr. Emma Laurent</h3>
+          <p data-key="doctor1">Cosmetic Dentist</p>
+        </div>
+
+        <div class="card">
+          <img class="doctor-img" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=500&q=80" alt="Dentist">
+          <h3>Dr. James Martin</h3>
+          <p data-key="doctor2">Implant Specialist</p>
+        </div>
+
+        <div class="card">
+          <img class="doctor-img" src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=500&q=80" alt="Dentist">
+          <h3>Dr. Sophie Bernard</h3>
+          <p data-key="doctor3">Orthodontist</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-key="testimonialsTitle">Patient Reviews</h2>
+        <p data-key="testimonialsSubtitle">What our patients say</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <p data-key="review1">“Excellent clinic! The dentists are professional and very gentle.”</p>
+          <h3>Anna P.</h3>
+        </div>
+
+        <div class="card">
+          <p data-key="review2">“My teeth whitening result was amazing. Highly recommended.”</p>
+          <h3>Michael R.</h3>
+        </div>
+
+        <div class="card">
+          <p data-key="review3">“Clean, modern clinic with friendly staff.”</p>
+          <h3>Claire D.</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-key="contactTitle">Book an Appointment</h2>
+        <p data-key="contactSubtitle">Contact us today for your dental visit</p>
+      </div>
+
+      <form onsubmit="submitForm(event)">
+        <input type="text" id="name" required data-placeholder-key="namePlaceholder" placeholder="Full Name">
+        <input type="email" id="email" required data-placeholder-key="emailPlaceholder" placeholder="Email Address">
+        <input type="tel" id="phone" required data-placeholder-key="phonePlaceholder" placeholder="Phone Number">
+
+        <select id="service">
+          <option data-key="selectService">Select Service</option>
+          <option data-key="service1Title">Teeth Cleaning</option>
+          <option data-key="service2Title">Dental Implants</option>
+          <option data-key="service3Title">Teeth Whitening</option>
+          <option data-key="service4Title">Orthodontics</option>
+        </select>
+
+        <textarea id="message" rows="5" data-placeholder-key="messagePlaceholder" placeholder="Your Message"></textarea>
+
+        <button type="submit" data-key="submitButton">Send Request</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-info">
+        <p data-key="footerAddress">123 Smile Street, Paris, France</p>
+        <p>Email: info@brightsmile.com | Phone: +33 1 23 45 67 89</p>
+      </div>
+      <p data-key="footerCopy">© 2026 BrightSmile Dental Clinic. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        logo: "BrightSmile",
+        navHome: "Home",
+        navAbout: "About",
+        navServices: "Services",
+        navDoctors: "Doctors",
+        navContact: "Contact",
+
+        heroTitle: "Your Smile, Our Priority",
+        heroText: "Professional dental care for the whole family. Modern technology, gentle treatment, and trusted dentists.",
+        heroButton: "Book Appointment",
+
+        aboutTitle: "About Our Clinic",
+        aboutText: "BrightSmile Dental Clinic provides high-quality dental care in a comfortable and friendly environment. Our team uses advanced equipment to deliver safe, effective, and painless treatments.",
+
+        servicesTitle: "Our Services",
+        servicesSubtitle: "Complete dental care for every smile",
+
+        service1Title: "Teeth Cleaning",
+        service1Text: "Professional cleaning to keep your teeth healthy and bright.",
+        service2Title: "Dental Implants",
+        service2Text: "Modern implant solutions for missing teeth.",
+        service3Title: "Teeth Whitening",
+        service3Text: "Safe whitening treatments for a brighter smile.",
+        service4Title: "Orthodontics",
+        service4Text: "Braces and aligners for perfectly aligned teeth.",
+        service5Title: "Root Canal",
+        service5Text: "Pain-relief treatment to save infected teeth.",
+        service6Title: "Emergency Care",
+        service6Text: "Fast help for urgent dental problems.",
+
+        doctorsTitle: "Meet Our Dentists",
+        doctorsSubtitle: "Experienced and caring professionals",
+        doctor1: "Cosmetic Dentist",
+        doctor2: "Implant Specialist",
+        doctor3: "Orthodontist",
+
+        testimonialsTitle: "Patient Reviews",
+        testimonialsSubtitle: "What our patients say",
+        review1: "“Excellent clinic! The dentists are professional and very gentle.”",
+        review2: "“My teeth whitening result was amazing. Highly recommended.”",
+        review3: "“Clean, modern clinic with friendly staff.”",
+
+        contactTitle: "Book an Appointment",
+        contactSubtitle: "Contact us today for your dental visit",
+        namePlaceholder: "Full Name",
+        emailPlaceholder: "Email Address",
+        phonePlaceholder: "Phone Number",
+        messagePlaceholder: "Your Message",
+        selectService: "Select Service",
+        submitButton: "Send Request",
+
+        footerAddress: "123 Smile Street, Paris, France",
+        footerCopy: "© 2026 BrightSmile Dental Clinic. All rights reserved.",
+
+        successMessage: "Thank you! Your appointment request has been sent."
+      },
+
+      fr: {
+        logo: "BrightSmile",
+        navHome: "Accueil",
+        navAbout: "À propos",
+        navServices: "Services",
+        navDoctors: "Dentistes",
+        navContact: "Contact",
+
+        heroTitle: "Votre sourire, notre priorité",
+        heroText: "Des soins dentaires professionnels pour toute la famille. Technologie moderne, traitement doux et dentistes de confiance.",
+        heroButton: "Prendre rendez-vous",
+
+        aboutTitle: "À propos de notre clinique",
+        aboutText: "La clinique dentaire BrightSmile offre des soins dentaires de haute qualité dans un environnement confortable et accueillant. Notre équipe utilise des équipements modernes pour garantir des traitements sûrs, efficaces et sans douleur.",
+
+        servicesTitle: "Nos services",
+        servicesSubtitle: "Des soins dentaires complets pour chaque sourire",
+
+        service1Title: "Nettoyage des dents",
+        service1Text: "Nettoyage professionnel pour garder vos dents saines et brillantes.",
+        service2Title: "Implants dentaires",
+        service2Text: "Solutions modernes d’implants pour les dents manquantes.",
+        service3Title: "Blanchiment des dents",
+        service3Text: "Traitements de blanchiment sûrs pour un sourire plus éclatant.",
+        service4Title: "Orthodontie",
+        service4Text: "Appareils dentaires et aligneurs pour des dents bien alignées.",
+        service5Title: "Traitement de canal",
+        service5Text: "Traitement contre la douleur pour sauver les dents infectées.",
+        service6Title: "Urgences dentaires",
+        service6Text: "Aide rapide pour les problèmes dentaires urgents.",
+
+        doctorsTitle: "Rencontrez nos dentistes",
+        doctorsSubtitle: "Des professionnels expérimentés et attentionnés",
+        doctor1: "Dentiste esthétique",
+        doctor2: "Spécialiste des implants",
+        doctor3: "Orthodontiste",
+
+        testimonialsTitle: "Avis des patients",
+        testimonialsSubtitle: "Ce que disent nos patients",
+        review1: "« Excellente clinique ! Les dentistes sont professionnels et très doux. »",
+        review2: "« Le résultat de mon blanchiment dentaire était incroyable. Je recommande vivement. »",
+        review3: "« Clinique propre et moderne avec un personnel accueillant. »",
+
+        contactTitle: "Prendre rendez-vous",
+        contactSubtitle: "Contactez-nous dès aujourd’hui pour votre visite dentaire",
+        namePlaceholder: "Nom complet",
+        emailPlaceholder: "Adresse e-mail",
+        phonePlaceholder: "Numéro de téléphone",
+        messagePlaceholder: "Votre message",
+        selectService: "Choisir un service",
+        submitButton: "Envoyer la demande",
+
+        footerAddress: "123 Rue du Sourire, Paris, France",
+        footerCopy: "© 2026 Clinique Dentaire BrightSmile. Tous droits réservés.",
+
+        successMessage: "Merci ! Votre demande de rendez-vous a été envoyée."
+      }
+    };
+
+    let currentLanguage = "en";
+
+    function toggleLanguage() {
+      currentLanguage = currentLanguage === "en" ? "fr" : "en";
+      document.documentElement.lang = currentLanguage;
+
+      document.querySelectorAll("[data-key]").forEach(element => {
+        const key = element.getAttribute("data-key");
+        if (translations[currentLanguage][key]) {
+          element.textContent = translations[currentLanguage][key];
+        }
+      });
+
+      document.querySelectorAll("[data-placeholder-key]").forEach(element => {
+        const key = element.getAttribute("data-placeholder-key");
+        if (translations[currentLanguage][key]) {
+          element.placeholder = translations[currentLanguage][key];
+        }
+      });
+
+      document.getElementById("langButton").textContent =
+        currentLanguage === "en" ? "FR" : "EN";
+    }
+
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+      });
+    });
+
+    function submitForm(event) {
+      event.preventDefault();
+      alert(translations[currentLanguage].successMessage);
+      event.target.reset();
+    }
+  </script>
+
+</body>
+</html>
