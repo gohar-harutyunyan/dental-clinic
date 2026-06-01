@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrightSmile Dental Clinic</title>
+  <style>
+    :root {
+      --primary: #0ea5a4;
+      --primary-dark: #087f80;
+      --secondary: #e6fffb;
+      --dark: #12343b;
+      --text: #475569;
+      --light: #f8fafc;
+      --white: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.10);
+      --radius: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      background: var(--primary);
+      color: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+      box-shadow: 0 10px 20px rgba(14, 165, 164, 0.22);
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      color: var(--white);
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 46px;
+    }
+
+    .section-heading span {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 13px;
+    }
+
+    .section-heading h2 {
+      color: var(--dark);
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--dark);
+      white-space: nowrap;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #67e8f9);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .language-switcher {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--white);
+      color: var(--dark);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mobile-toggle {
+      display: none;
+      border: none;
+      background: var(--secondary);
+      color: var(--dark);
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at top right, rgba(14, 165, 164, 0.18), transparent 36%),
+        linear-gradient(135deg, #f0fdfa 0%, #ffffff 55%, #ecfeff 100%);
+      padding: 88px 0 70px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      color: var(--dark);
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      max-width: 560px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card strong {
+      display: block;
+      color: var(--dark);
+      font-size: 24px;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .image-card {
+      background: var(--white);
+      border-radius: 32px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .hero-image {
+      min-height: 430px;
+      border-radius: 26px;
+      background:
+        linear-gradient(rgba(8, 127, 128, 0.05), rgba(8, 127, 128, 0.10)),
+        url('https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1000&q=80') center/cover;
+    }
+
+    .floating-card {
+      position: absolute;
+      left: -20px;
+      bottom: 32px;
+      background: var(--white);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      max-width: 240px;
+      border: 1px solid var(--border);
+    }
+
+    .floating-card strong {
+      display: block;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    /* Services */
+    .services {
+      background: var(--light);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      transition: 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: var(--secondary);
+      color: var(--primary-dark);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      color: var(--dark);
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .about-image {
+      min-height: 480px;
+      border-radius: 30px;
+      background: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80') center/cover;
+      box-shadow: var(--shadow);
+    }
+
+    .about-content h2 {
+      color: var(--dark);
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 14px;
+      margin: 26px 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .check-item span {
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 14px;
+    }
+
+    /* Doctors */
+    .doctor-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .doctor-photo {
+      height: 280px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .doctor-body {
+      padding: 24px;
+    }
+
+    .doctor-body small {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background: linear-gradient(135deg, #ecfeff, #ffffff);
+    }
+
+    .quote {
+      font-size: 38px;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .testimonial-author {
+      margin-top: 18px;
+      color: var(--dark);
+      font-weight: 900;
+    }
+
+    /* Appointment */
+    .appointment {
+      background: var(--dark);
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .appointment-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .appointment h2 {
+      color: var(--white);
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .contact-box {
+      display: grid;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    form {
+      background: var(--white);
+      color: var(--text);
+      padding: 30px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      displ
